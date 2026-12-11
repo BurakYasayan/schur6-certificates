@@ -1,7 +1,7 @@
 # Certified Symmetry Obstructions, Non-Modular Refutations, and Almost-Schur Local Rigidity near $S(6)$
 
-[![Verify Proofs & Integrity](https://github.com/BurakYasayan/schur6-certificates/actions/workflows/verify.yml/badge.svg)](https://github.com/BurakYasayan/schur6-certificates/actions/workflows/verify.yml) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25084664.svg)](https://doi.org/10.5281/zenodo.25084664)
-**Author:** Burak Yaşayan (`yasayanburak@gmail.com`) | **Concept DOI (all versions):** [`10.5281/zenodo.25084663`](https://doi.org/10.5281/zenodo.25084663)  
+[![Verify Proofs & Integrity](https://github.com/BurakYasayan/schur6-certificates/actions/workflows/verify.yml/badge.svg)](https://github.com/BurakYasayan/schur6-certificates/actions/workflows/verify.yml) [![Software DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25084664.svg)](https://doi.org/10.5281/zenodo.25084664) [![Preprint DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25086686.svg)](https://doi.org/10.5281/zenodo.25086686)
+**Author:** Burak Yaşayan (`yasayanburak@gmail.com`) | **Software Archive (all versions):** [`10.5281/zenodo.25084663`](https://doi.org/10.5281/zenodo.25084663) | **Preprint PDF:** [`10.5281/zenodo.25086686`](https://zenodo.org/records/25086686)  
 **Scope & Attribution Notice:** Published world lower bounds remain $S(6) \ge 538$ and $PS(6) \ge 538$ (Adam McKenna, Nov 2026, `doi:10.5281/zenodo.23937655`; following Chen–Zhu–Long, Oct 2026, `arXiv:2610.31362`). **This repository does not claim $S(6) \ge 539$ or $S(6) = 538$.** Instead, it provides machine-checked **LRAT (`cake_lpr`)** refutations, **Lean 4 (`v4.35.0-rc3`)** formalizations, **zero-DNA de novo $c=0$ witnesses** up to $N=532$, and **finite Almost-Schur ($c=1$) rigidity laws** across $N \in \{539, 540, 541\}$.
 
 ---
@@ -80,7 +80,7 @@ shasum -a 256 -c SHA256SUMS   # or sha256sum -c SHA256SUMS on Linux
 
 - Full theorem catalog & experimental audit: [`docs/THEOREMS_AND_FINDINGS.md`](docs/THEOREMS_AND_FINDINGS.md)
 - Literature demarcation & reproducibility notes: [`docs/LITERATURE_AND_NOVELTY_AUDIT.md`](docs/LITERATURE_AND_NOVELTY_AUDIT.md)
-- Preprint source: [`paper/main.tex`](paper/main.tex)
+- Preprint source: [`paper/main.tex`](paper/main.tex) — **Published Open-Access PDF (Zenodo):** [`10.5281/zenodo.25086686`](https://doi.org/10.5281/zenodo.25086686) (Concept DOI: [`10.5281/zenodo.25086685`](https://doi.org/10.5281/zenodo.25086685))
 
 If you build upon these formal proofs, LRAT certificates, or Almost-Schur datasets, please cite using [`CITATION.cff`](CITATION.cff):
 
