@@ -1,0 +1,51 @@
+{
+  "updated_utc": "2026-12-07 12:13:41Z",
+  "phase": "5.1",
+  "elapsed_sec": 3173.4,
+  "remaining_global_sec": 366.6,
+  "total_planned": 1814,
+  "total_certified": 1814,
+  "total_timeout_remaining": 0,
+  "aux_subtautologies_certified": 14,
+  "aux_subleaves_certified": 224,
+  "proofs_total_mb": 51.92,
+  "disk_free_gb": 54.97,
+  "by_paket": {
+    "paket3_czl": {
+      "planned": 9,
+      "certified": 9,
+      "timeout": 0,
+      "failed": 0
+    },
+    "paket2_twisted": {
+      "planned": 70,
+      "certified": 70,
+      "timeout": 0,
+      "failed": 0
+    },
+    "paket5_kflip": {
+      "planned": 5,
+      "certified": 5,
+      "timeout": 0,
+      "failed": 0
+    },
+    "paket1_showcase": {
+      "planned": 242,
+      "certified": 242,
+      "timeout": 0,
+      "failed": 0
+    },
+    "paket4_cnc_tautology": {
+      "planned": 3,
+      "certified": 3,
+      "timeout": 0,
+      "failed": 0
+    },
+    "paket4_cnc_cubes": {
+      "planned": 1485,
+      "certified": 1485,
+      "timeout": 0,
+      "failed": 0
+    }
+  }
+}

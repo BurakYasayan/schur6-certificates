@@ -1,0 +1,17 @@
+name = "SchurCert"
+defaultTargets = ["SchurCore", "PalindromeSchur6", "DeNovoWitnesses", "CanonicalMilestones", "PrintAxioms"]
+
+[[lean_lib]]
+name = "SchurCore"
+
+[[lean_lib]]
+name = "PalindromeSchur6"
+
+[[lean_lib]]
+name = "DeNovoWitnesses"
+
+[[lean_lib]]
+name = "CanonicalMilestones"
+
+[[lean_lib]]
+name = "PrintAxioms"
