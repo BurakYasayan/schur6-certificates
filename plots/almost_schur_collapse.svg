@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 390" width="880" height="390" role="img" aria-label="Almost-Schur (c = 1) Phase Transition Across N in {539, 540, 541}">
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  .title { font-size: 18px; font-weight: 700; fill: #0F172A; }
+  .sub { font-size: 12px; fill: #475569; }
+  .axis { font-size: 11px; fill: #334155; }
+  .label { font-size: 11px; font-weight: 600; fill: #0F172A; }
+  .val { font-size: 10.5px; font-weight: 600; fill: #1E293B; }
+  .legend { font-size: 11px; fill: #334155; }
+</style>
+<rect width="880" height="390" fill="#FFFFFF"/>
+<rect x="12" y="12" width="856" height="366" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+<text x="32" y="42" class="title">Almost-Schur (c = 1) Phase Transition Across N in {539, 540, 541}</text>
+<text x="32" y="61" class="sub">Observed collapse of unique c = 1 basins, surge in forced 2x = z contradictions, and 100% z &lt;= 539 ceiling across all candidates</text>
+<text x="48" y="102" class="label">Unique c = 1 Basins Found</text>
+<rect x="48" y="112" width="368" height="200" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<line x1="48" y1="262.0" x2="416" y2="262.0" stroke="#E2E8F0" stroke-width="1"/>
+<line x1="48" y1="212.0" x2="416" y2="212.0" stroke="#E2E8F0" stroke-width="1"/>
+<line x1="48" y1="162.0" x2="416" y2="162.0" stroke="#E2E8F0" stroke-width="1"/>
+<line x1="48" y1="112.0" x2="416" y2="112.0" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="94" y="119.9" width="62" height="192.1" rx="3" fill="#1E3A5F" opacity="0.90"/>
+<text x="125.0" y="113.9" text-anchor="middle" class="val">9,605</text>
+<text x="125.0" y="330" text-anchor="middle" class="axis">N = 539</text>
+<text x="125.0" y="345" text-anchor="middle" class="sub">max z = 391</text>
+<rect x="199" y="275.4" width="62" height="36.6" rx="3" fill="#1E3A5F" opacity="0.90"/>
+<text x="230.0" y="269.4" text-anchor="middle" class="val">1,832</text>
+<text x="230.0" y="330" text-anchor="middle" class="axis">N = 540</text>
+<text x="230.0" y="345" text-anchor="middle" class="sub">max z = 306</text>
+<rect x="304" y="296.8" width="62" height="15.2" rx="3" fill="#1E3A5F" opacity="0.90"/>
+<text x="335.0" y="290.8" text-anchor="middle" class="val">759</text>
+<text x="335.0" y="330" text-anchor="middle" class="axis">N = 541</text>
+<text x="335.0" y="345" text-anchor="middle" class="sub">max z = 277</text>
+<text x="464" y="102" class="label">Forced 2x = z Share Among c = 1 (%)</text>
+<rect x="464" y="112" width="368" height="200" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<line x1="464" y1="262.0" x2="832" y2="262.0" stroke="#E2E8F0" stroke-width="1"/>
+<line x1="464" y1="212.0" x2="832" y2="212.0" stroke="#E2E8F0" stroke-width="1"/>
+<line x1="464" y1="162.0" x2="832" y2="162.0" stroke="#E2E8F0" stroke-width="1"/>
+<line x1="464" y1="112.0" x2="832" y2="112.0" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="510" y="231.4" width="62" height="80.6" rx="3" fill="#0F766E" opacity="0.90"/>
+<text x="541.0" y="225.4" text-anchor="middle" class="val">40.3%</text>
+<text x="541.0" y="330" text-anchor="middle" class="axis">N = 539</text>
+<text x="541.0" y="345" text-anchor="middle" class="sub">max z = 391</text>
+<rect x="615" y="269.2" width="62" height="42.8" rx="3" fill="#0F766E" opacity="0.90"/>
+<text x="646.0" y="263.2" text-anchor="middle" class="val">21.4%</text>
+<text x="646.0" y="330" text-anchor="middle" class="axis">N = 540</text>
+<text x="646.0" y="345" text-anchor="middle" class="sub">max z = 306</text>
+<rect x="720" y="155.2" width="62" height="156.8" rx="3" fill="#0F766E" opacity="0.90"/>
+<text x="751.0" y="149.2" text-anchor="middle" class="val">78.4%</text>
+<text x="751.0" y="330" text-anchor="middle" class="axis">N = 541</text>
+<text x="751.0" y="345" text-anchor="middle" class="sub">max z = 277</text>
+<text x="32" y="370" class="sub">Zero c = 1 candidates at N=540 (0/1,832) or N=541 (0/759) violate z > 539; trimming N=540/541 to [1..539] never eliminates the conflict.</text>
+</svg>

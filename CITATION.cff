@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use these LRAT certificates, Lean 4 formalizations, or Almost-Schur datasets, please cite this repository."
+title: "Certified Symmetry Obstructions, Non-Modular Refutations, and Almost-Schur Local Rigidity near S(6)"
+type: software
+authors:
+  - family-names: "Yaşayan"
+    given-names: "Burak"
+    email: "yasayanburak@gmail.com"
+repository-code: "https://github.com/BurakYasayan/schur6-certificates"
+date-released: "2026-12-11"
+version: "1.0.0"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - schur-numbers
+  - ramsey-theory
+  - sat-solving
+  - lrat
+  - cake-lpr
+  - lean4
+  - almost-schur
+  - formal-verification
+abstract: >-
+  Machine-checked Lean 4 certificates, HOL4/CakeML cake_lpr-verified LRAT unsatisfiability
+  refutations, zero-DNA de novo witnesses up to N = 532, and finite Almost-Schur (c = 1)
+  local rigidity bounds at N in {539, 540, 541} for 6 colors. Built atop and explicitly
+  crediting published S(6) >= 538 lower-bound witnesses (McKenna 2026; Chen-Zhu-Long 2026;
+  Fredricksen-Sweet 2000).

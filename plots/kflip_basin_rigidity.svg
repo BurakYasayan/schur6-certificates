@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 410" width="880" height="410" role="img" aria-label="Almost-Schur (c = 1, N = 539) Exact Hamming K-Flip UNSAT Radii">
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  .title { font-size: 18px; font-weight: 700; fill: #0F172A; }
+  .sub { font-size: 12px; fill: #475569; }
+  .axis { font-size: 11px; fill: #334155; }
+  .label { font-size: 11px; font-weight: 600; fill: #0F172A; }
+  .val { font-size: 10.5px; font-weight: 600; fill: #1E293B; }
+  .legend { font-size: 11px; fill: #334155; }
+</style>
+<rect width="880" height="410" fill="#FFFFFF"/>
+<rect x="12" y="12" width="856" height="386" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+<text x="32" y="42" class="title">Almost-Schur (c = 1, N = 539) Exact Hamming K-Flip UNSAT Radii</text>
+<text x="32" y="61" class="sub">Across 882 unique c = 1 basins (799 Zero-DNA De Novo + 83 Legacy/4N), every basin is UNSAT up to K in [24..65]; *5 star basins LRAT-certified (K &lt;= 44)</text>
+<line x1="78" y1="320.0" x2="826" y2="320.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="68" y="324.0" text-anchor="end" class="axis">0</text>
+<line x1="78" y1="256.0" x2="826" y2="256.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="68" y="260.0" text-anchor="end" class="axis">100</text>
+<line x1="78" y1="192.0" x2="826" y2="192.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="68" y="196.0" text-anchor="end" class="axis">200</text>
+<line x1="78" y1="128.0" x2="826" y2="128.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="68" y="132.0" text-anchor="end" class="axis">300</text>
+<rect x="78" y="96" width="748" height="224" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+<rect x="99.4" y="309.1" width="64.0" height="10.9" fill="#B45309" opacity="0.90"/>
+<text x="131.4" y="303.1" text-anchor="middle" class="val">17</text>
+<text x="131.4" y="338" text-anchor="middle" class="axis">K in 24-29</text>
+<rect x="206.3" y="312.3" width="64.0" height="7.7" fill="#B45309" opacity="0.90"/>
+<text x="238.3" y="306.3" text-anchor="middle" class="val">12</text>
+<text x="238.3" y="338" text-anchor="middle" class="axis">K in 30-37</text>
+<rect x="313.1" y="310.4" width="64.0" height="9.6" fill="#1E3A5F" opacity="0.90"/>
+<rect x="313.1" y="291.8" width="64.0" height="18.6" fill="#B45309" opacity="0.90"/>
+<text x="345.1" y="285.8" text-anchor="middle" class="val">44</text>
+<text x="345.1" y="338" text-anchor="middle" class="axis">K in 38-44*</text>
+<rect x="420.0" y="268.2" width="64.0" height="51.8" fill="#1E3A5F" opacity="0.90"/>
+<rect x="420.0" y="252.8" width="64.0" height="15.4" fill="#B45309" opacity="0.90"/>
+<text x="452.0" y="246.8" text-anchor="middle" class="val">105</text>
+<text x="452.0" y="338" text-anchor="middle" class="axis">K in 45-51</text>
+<rect x="526.9" y="286.7" width="64.0" height="33.3" fill="#1E3A5F" opacity="0.90"/>
+<rect x="526.9" y="286.1" width="64.0" height="0.6" fill="#B45309" opacity="0.90"/>
+<text x="558.9" y="280.1" text-anchor="middle" class="val">53</text>
+<text x="558.9" y="338" text-anchor="middle" class="axis">K in 52-57</text>
+<rect x="633.7" y="125.4" width="64.0" height="194.6" fill="#1E3A5F" opacity="0.90"/>
+<text x="665.7" y="119.4" text-anchor="middle" class="val">304</text>
+<text x="665.7" y="338" text-anchor="middle" class="axis">K in 58-61</text>
+<rect x="740.6" y="97.9" width="64.0" height="222.1" fill="#1E3A5F" opacity="0.90"/>
+<text x="772.6" y="91.9" text-anchor="middle" class="val">347</text>
+<text x="772.6" y="338" text-anchor="middle" class="axis">K in 62-65</text>
+<text x="452.0" y="360" text-anchor="middle" class="label">Exact Verified UNSAT Hamming Radius K (max_K = 65)</text>
+<rect x="94" y="112" width="12" height="12" fill="#1E3A5F"/><text x="112" y="122" class="legend">Zero-DNA De Novo basins (799)</text>
+<rect x="334" y="112" width="12" height="12" fill="#B45309"/><text x="352" y="122" class="legend">Legacy &amp; Phase 4N basins (83)</text>
+<text x="32" y="390" class="sub">*Paket 5 cake_lpr-certified star basins: 31d58739 (K=44), 04899f77 (K=38), e2f6c2b8 (K=42), 884be21b (K=42), dn_002d4bf0 (K=38).</text>
+</svg>

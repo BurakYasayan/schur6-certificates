@@ -1,0 +1,139 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Certified Symmetry Obstructions, Non-Modular Refutations, and Finite Almost-Schur Local Rigidity near $S(6)$}
+\author{
+  Burak Ya\c{s}ayan\\
+  \texttt{yasayanburak@gmail.com} \quad\textbar\quad
+  \href{https://github.com/BurakYasayan/schur6-certificates}{\texttt{github.com/BurakYasayan/schur6-certificates}}
+}
+\date{December 11, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The sixth Schur number currently satisfies $S(6) \ge 538$ and its strict palindromic counterpart satisfies $PS(6) \ge 538$ (McKenna, Nov.~2026, improving upon Chen--Zhu--Long's $S(6)\ge 537$). While resolving $S(6)=538$ in full generality remains computationally open, extensive regions of the $N=539$ candidate landscape can be rigorously ruled out and structurally characterized. In this paper we present a unified corpus of machine-checked proofs and finite Almost-Schur measurements: (i) $1{,}814$ planned SAT refutation tasks plus $238$ Cube-and-Conquer sub-tasks totaling $2{,}052$ \texttt{cake\_lpr}-certified LRAT proofs ($536{,}856{,}006$ conflicts), establishing $58$ complete twisted multiplicative WLOG unsatisfiability theorems ($+26$ solver-only refutations, $84$ total), $9/9$ non-modular \texttt{--no-amo} CZL Frame-$g$ refutations ($Q \in [151..157]$), and $242$ domain/modulo-prime subspace collapses; (ii) a standalone, \texttt{sorry}-free Lean~4 (\texttt{v4.35.0-rc3}) kernel library verifying $PS(6)\neq 539$ via the elementary $3 \mid M$ parity obstruction, re-certifying $PS(6)\ge 538$ and $S(1..6)$ milestones, and certifying two zero-DNA de novo $c=0$ $6$-colorings up to $N=532$ (from $43$ de novo witnesses covering $N\in[520..532]$); and (iii) an empirical rigidity law over $9{,}605$ unique $c=1$ basins at $N=539$, $1{,}832$ at $N=540$, and $759$ at $N=541$, showing $100\%$ concentration of single conflicts at $z \le 539$ and exact UNSAT Hamming flip radii $K_{\mathrm{unsat}} \le 65$ across $882$ basins ($5$ certified in \texttt{cake\_lpr}).
+\end{abstract}
+
+\section{Introduction and Literature Attribution}
+For $k \ge 1$, the \emph{Schur number} $S(k)$ is the largest integer $N$ such that $\{1,\dots,N\}$ can be partitioned into $k$ sum-free color classes (containing no monochromatic $x+y=z$ with $1 \le x \le y$ and $z \le N$). Schur~\cite{schur1916} proved $S(k)<\infty$. Known exact values are $S(1)=1$, $S(2)=4$, $S(3)=13$, $S(4)=44$, and $S(5)=160$, the last resolved using a 2~PB DRAT/LRAT SAT proof checked in ACL2~\cite{heule2018}. For $k=6$, Fredricksen and Sweet~\cite{fs2000} established $S(6)\ge 536$, Chen, Zhu, and Long~\cite{czl2026} raised the bound to $S(6)\ge 537$, and McKenna~\cite{mckenna2026} proved $S(6)\ge 538$ and $PS(6)\ge 538$ with a Lean~4 formalization~\cite{leapsinbounds}. Recursive templates currently give $S(7)\ge 1778$, $S(8)\ge 5845$, and $S(11)\ge 204588$ directly from published bounds~\cite{leapsinbounds}.
+
+\textbf{Honest Scope Demarcation.} This work makes \emph{no claim} of proving $S(6)\ge 539$ or $S(6)=538$. Instead, our verified contributions isolate \emph{certified negative subspaces} at $N=539$, \emph{Lean~4 kernel proofs} of palindromic obstructions and de novo constructions, and \emph{finite Almost-Schur ($c=1$) rigidity laws} beyond the classical $k=2$ asymptotic theory ($n^2/22+O(n)$)~\cite{rz1998,schoen1999,datskovsky2003}.
+
+\section{Lean~4 Kernel Proofs (\texttt{lean\_cert/})}
+All Lean~4 proofs compile under \texttt{leanprover/lean4:v4.35.0-rc3} with zero Mathlib dependencies, zero \texttt{sorry}, and zero \texttt{native\_decide} (\texttt{PrintAxioms.lean} reports only \texttt{[propext, Quot.sound]} for \texttt{ps6\_ne\_539} and \texttt{[propext, Classical.choice, Quot.sound]} for decidable kernel witness checks).
+
+\begin{theorem}[Modular Palindromic Parity Obstruction, {\texttt{PalindromeSchur6.lean}}]
+For any $k \ge 1$ and $M \ge 3$ with $3 \mid M$, no $k$-coloring $c:\mathbb{N}\to\mathrm{Fin}\,k$ satisfies both sum-freeness on $[1,M-1]$ and strict palindromicity $c(x)=c(M-x)$. In particular, with $M=540=3\cdot 180$, $c(180)=c(360)$ forces the monochromatic triple $180+180=360$, yielding $\mathrm{PS}(6)\neq 539$ (\texttt{ps6\_ne\_539}). Combined with the verified $M=539$ strict palindrome witness \texttt{ev0001}~\cite{czl2026} (\texttt{ps6\_ge\_538}), strict $M=540$ palindromes at $N=539$ are eliminated.
+\end{theorem}
+
+The module \texttt{DeNovoWitnesses.lean} further certifies our two strongest template-free, zero-DNA ($c=0$) $6$-colorings constructed via dynamic PAWS/tabu (\texttt{evolve\_4m\_denovo.cpp}): \texttt{denovo\_b1\_532} at $N=532$ and \texttt{denovo\_b3\_526} at $N=526$, selected from $43$ double-verified de novo $c=0$ witnesses covering $N\in[520..532]$.
+
+\section{Twisted Multiplicative WLOG Refutations}
+Let $M > 539$ be coprime to $u \in (\mathbb{Z}/M\mathbb{Z})^\times$ and let $\pi \in S_6$. A \emph{twisted multiplicative coloring} on $[1,N]$ enforces $\chi(x)=\chi(-x \bmod M)$ (when $-1$ folding is active) and $\chi(ux \bmod M)=\pi(\chi(x))$.
+
+\begin{proposition}[Centralizer Quotient WLOG Soundness]
+Let $C_{S_6}(\pi) = \{g \in S_6 : g\pi = \pi g\}$ be the centralizer of $\pi$. Under full color symmetries, $\chi(1)$ may be restricted without loss of generality to one representative per $C_{S_6}(\pi)$-orbit on $\{0,\dots,5\}$, corresponding bijectively to one color per distinct cycle length of $\pi$. Exhaustive enumeration over all $6!=720$ permutations confirms this property for all $11$ conjugacy classes \texttt{S6\_CLASSES}.
+\end{proposition}
+
+Before proof generation, all six DIMACS encoders (\texttt{build\_general\_twisted\_cnf}, \texttt{build\_nonmod\_noamo\_cnf}, \texttt{build\_schur\_cnf}, \texttt{build\_f5\_domain\_cnf}, \texttt{write\_domain\_schur\_cnf}, and \texttt{write\_kflip\_cnf}) passed \texttt{ENCODER\_SOUNDNESS\_GATE}: at-least-one (ALO) coverage on all $539$ nodes, complete coverage of all $72{,}630$ triples $1 \le x \le y, x+y \le 539$ (including $269$ doubles $2x=z$), and positive $N=538$ witness roundtrips verified by both \texttt{verify.py} and C \texttt{verify.c}.
+
+Across $M \in [541..997]$, $84$ twisted WLOG spaces at $N=539$ were proven UNSAT. Of these, \textbf{58 complete theorems} were formally certified using \texttt{CaDiCaL 3.1.0 --lrat=true --no-binary} and HOL4/CakeML \texttt{cake\_lpr} (\texttt{s VERIFIED UNSAT}, \texttt{rc=0}):
+\begin{itemize}
+  \item \textbf{Paket 2 ($57$ theorems / $70$ WLOG branches):} $37$ high-prime unpinned spaces ($b6\_hi$), $14$ multi-branch spaces ($b7$, $26$ branches), and $6$ early Mac spaces ($7$ branches; $3$ direct plus $4$ split via \texttt{march\_cu -d 4} yielding $4$ local sub-tautologies and $64$ sub-leaves, $138{,}805{,}598$ total conflicts).
+  \item \textbf{Paket 4 ($M=541, u=313, \pi=\text{5x1}$, $324$ vars):} Full Cube-and-Conquer closure via $3$ main tautologies ($1{,}486$, $733$, and $752$ clauses) plus $1{,}485/1{,}485$ leaf cubes ($1{,}475$ direct plus $10$ \texttt{march\_cu -d 4} sub-tautologies and $160$ sub-leaves; $293{,}262{,}463$ conflicts).
+\end{itemize}
+The remaining $26$ twisted UNSAT theorems ($19$ Wave~B~b6, $2$ Wave~B~b7 PaInleSS, and $5$ Phase~4C CnC targets including $M=571, u=90$ and $M=601, u=32$) were established via PaInleSS/CnC without LRAT replay and are explicitly segregated as solver-level computational refutations.
+
+\section{Non-Modular CZL and Domain Collapse Certifiers}
+All $9$ high-complexity non-modular Frame-$g$ CZL instances (\textbf{Paket 3}, $Q \in [151..157], d \in \{38,39,40\}$; $8$ encoded via \texttt{--no-amo} plus Round~5 $Q=157$ via \texttt{sat\_frame}) proved UNSAT under \texttt{cake\_lpr} with $98{,}088{,}602$ conflicts. Additionally, \textbf{Paket 1} certified $242/242$ domain-restricted instances ($4{,}793{,}323$ conflicts): $60$ three-block (\texttt{K2\_3BLOCK}), $162$ single-block union (\texttt{L2\_1BLOCK\_UNION}), $10$ modulo-prime (\texttt{S2\_MODP}, $p\in\{7,13\}$), and $10$ two-parent bridge (\texttt{S1\_BRIDGE}) instances.
+
+\begin{table}[h!]
+\centering
+\caption{Certified \texttt{cake\_lpr} LRAT inventory across Pakets 1--5 (\texttt{certificates/lrat\_manifest.jsonl}).}
+\label{tab:lrat}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Package / Split & Planned Jobs & Auxiliary Sub-Jobs & Certified (\texttt{rc=0}) & Conflicts \\
+\midrule
+Paket 1 (\texttt{S1/S2/K2/L2}) & $242$ & $0$ & $242$ & $4{,}793{,}323$ \\
+Paket 2 (Twisted WLOG branches) & $70$ & $68$ ($4$ subtaut + $64$ leaves) & $138$ & $138{,}805{,}598$ \\
+Paket 3 (Non-mod / CZL Frame-$g$) & $9$ & $0$ & $9$ & $98{,}088{,}602$ \\
+Paket 4a (M541 CnC main tautologies) & $3$ & $0$ & $3$ & $3{,}944$ \\
+Paket 4b (1,485 CnC cubes + \texttt{march\_cu}) & $1{,}485$ & $170$ ($10$ subtaut + $160$ leaves) & $1{,}655$ & $293{,}258{,}519$ \\
+Paket 5 ($K$-flip star basins) & $5$ & $0$ & $5$ & $1{,}906{,}020$ \\
+\midrule
+\textbf{Total} & \textbf{1,814} & \textbf{238} & \textbf{2,052} & \textbf{536,856,006} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Finite Almost-Schur ($c=1$) Local Rigidity}
+Across $13{,}898$ saved local-search colorings in \texttt{data/almost\_schur\_checkpoints.tar.zst}, no $c=0$ coloring occurs for $N \ge 539$. For $c=1$, the distinct colorings collapse sharply with $N$ while all single conflicts retreat away from the upper boundary:
+\begin{itemize}
+  \item $N=539$: $9{,}605$ unique $c=1$ basins ($40.3\%$ forced $2x=z$, $\max z = 391$); $3{,}067$ legacy basins cluster around a pseudo-asymmetric mirror at $M=640$.
+  \item $N=540$: $1{,}832$ unique $c=1$ basins ($21.4\%$ forced $2x=z$, $\max z = 306$; $0/1{,}832$ with $z>539$).
+  \item $N=541$: $759$ unique $c=1$ basins ($78.4\%$ forced $2x=z$, $\max z = 277$; $0/759$ with $z>539$).
+\end{itemize}
+Using global Sinz-bounded $K$-flip SAT encoding (\texttt{write\_kflip\_cnf}), every one of $882$ tested $N=539, c=1$ basins ($799$ de novo plus $83$ legacy/4N) is UNSAT for exact Hamming radii $K_{\mathrm{unsat}} \in [24..65]$; \textbf{Paket 5} certifies $5$ representative star basins in \texttt{cake\_lpr} up to $K=44$ ($1{,}906{,}020$ conflicts).
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar stacked,
+  width=0.92\textwidth,
+  height=5.8cm,
+  ylabel={Unique $N=539, c=1$ Basins},
+  xlabel={Exact Verified UNSAT Hamming Radius Band $K_{\mathrm{unsat}}$},
+  symbolic x coords={24-29,30-37,38-44,45-51,52-57,58-61,62-65},
+  xtick=data,
+  ymin=0, ymax=400,
+  bar width=16pt,
+  legend style={at={(0.03,0.95)},anchor=north west,font=\small},
+  ymajorgrids=true,
+  grid style=dashed
+]
+\addplot+[fill=blue!45!black,draw=none] coordinates {(24-29,0) (30-37,0) (38-44,15) (45-51,81) (52-57,52) (58-61,304) (62-65,347)};
+\addplot+[fill=orange!75!black,draw=none] coordinates {(24-29,17) (30-37,12) (38-44,29) (45-51,24) (52-57,1) (58-61,0) (62-65,0)};
+\legend{Zero-DNA De Novo (799), Legacy / Phase 4N (83)}
+\end{axis}
+\end{tikzpicture}
+\caption{Exact UNSAT Hamming $K$-flip radius distribution across $882$ distinct $c=1$ basins at $N=539$ (\texttt{data/basin\_exact\_radius\_unsat.jsonl}, $\max K = 65$).}
+\label{fig:kflip}
+\end{figure}
+
+\section{Reproducibility and Artifact Availability}
+All \texttt{383} compressed proof artifacts ($51.92$~MB: \texttt{245} \texttt{.lrat.zst}, \texttt{137} \texttt{.cnf.zst}, and the \texttt{1,485}-cube index), Lean~4 proofs, witnesses, and Python/C verification suites are archived at \url{https://github.com/BurakYasayan/schur6-certificates}. Running \texttt{python3 scripts/verify\_all\_local.py} re-checks witness validity, \texttt{checkpoints} invariants, \texttt{SHA-256} digests, cube-tautology algebra, centralizer orbits, and CNF structure; running \texttt{bash scripts/reproduce\_lrat.sh} replays all \texttt{245} stored LRAT proofs (via deterministic Paket~1 CNF reconstruction and paired CNFs) and rebuilds \texttt{lean\_cert/}.
+
+\begin{thebibliography}{9}
+\bibitem{schur1916} I.~Schur, \emph{\"Uber die Kongruenz $x^m + y^m \equiv z^m \pmod p$}, Jahresber.\ Dtsch.\ Math.-Ver.\ \textbf{25} (1916), 114--117.
+\bibitem{fs2000} H.~Fredricksen and M.~M.~Sweet, \emph{Symmetric sum-free partitions and lower bounds for Schur numbers}, Electron.\ J.\ Combin.\ \textbf{7} (2000), \#R32.
+\bibitem{heule2018} M.~J.~H.~Heule, \emph{Schur Number Five}, Proc.\ AAAI (2018), 6598--6606.
+\bibitem{czl2026} Z.~Chen, L.~Zhu, and F.~Long, \emph{A new lower bound for the sixth Schur number: $S(6) \ge 537$}, arXiv:2610.31362 (2026).
+\bibitem{mckenna2026} A.~McKenna, \emph{The sixth Schur number is at least 538}, Zenodo \texttt{doi:10.5281/zenodo.23937655} (2026).
+\bibitem{leapsinbounds} Leaps in Bounds Collaborative Literature Tables, \url{https://leapsinbounds.org}.
+\bibitem{rz1998} A.~Robertson and D.~Zeilberger, \emph{A $2$-coloring of $[1,N]$ can have $(1/22)N^2 + O(N)$ monochromatic Schur triples, or fewer!}, Electron.\ J.\ Combin.\ \textbf{5} (1998), \#R19.
+\bibitem{schoen1999} T.~Schoen, \emph{The number of monochromatic Schur triples}, European J.\ Combin.\ \textbf{20} (1999), 855--866.
+\bibitem{datskovsky2003} B.~A.~Datskovsky, \emph{On the minimum number of monochromatic Schur triples}, Discrete Math.\ \textbf{266} (2003), 185--197.
+\end{thebibliography}
+
+\end{document}

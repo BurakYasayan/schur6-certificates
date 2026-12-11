@@ -1,0 +1,24 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.DS_Store
+
+# Build artifacts
+lean_cert/.lake/
+lean_cert/build/
+src/verify
+src/evolve_4m_denovo
+src/evolve_4n_synthesis
+*.o
+*.out
+
+# LaTeX intermediates (keep paper/main.tex clean)
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.bbl
+paper/*.blg
+paper/*.fls
+paper/*.fdb_latexmk

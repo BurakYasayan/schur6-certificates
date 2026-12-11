@@ -1,0 +1,71 @@
+name: Verify Schur-6 Certificates & Lean 4 Proofs
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  local-integrity-and-lrat-replay:
+    name: Local Integrity, SHA-256, WLOG & LRAT Replay
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install system tools & numpy
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends zstd clang gcc make git build-essential
+          python3 -m pip install --no-cache-dir numpy
+
+      - name: Compile C/C++ sources & Python bytecode
+        run: |
+          python3 -m compileall -q src scripts
+          TMPB=$(mktemp -d)
+          clang -O3 -Wall -Wextra -Werror src/verify.c -o "$TMPB/verify"
+          g++ -O3 -std=c++20 -Wall -Wextra src/evolve_4m_denovo.cpp -o "$TMPB/evolve_4m_denovo"
+          g++ -O3 -std=c++20 -Wall -Wextra src/evolve_4n_synthesis.cpp -o "$TMPB/evolve_4n_synthesis"
+          rm -rf "$TMPB"
+
+      - name: Verify SHA256SUMS manifest
+        run: sha256sum -c SHA256SUMS
+
+      - name: Build lrat-check & replay all 245 stored LRAT certificates
+        run: |
+          TMPCHK=$(mktemp -d)
+          git clone --depth 1 https://github.com/marijnheule/drat-trim.git "$TMPCHK/drat-trim"
+          make -C "$TMPCHK/drat-trim" lrat-check
+          export PATH="$TMPCHK/drat-trim:$PATH"
+          bash scripts/reproduce_lrat.sh
+          rm -rf "$TMPCHK"
+
+  lean4-kernel-proofs:
+    name: Lean 4 Pure-Kernel Verification (v4.35.0-rc3)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan & pinned Lean 4 toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          TC=$(tr -d '[:space:]' < lean_cert/lean-toolchain)
+          elan toolchain install "$TC"
+          elan default "$TC"
+
+      - name: Build lean_cert & check axioms (0 sorry / 0 native_decide)
+        run: |
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd lean_cert
+          lake build
+          OUT=$(lake env lean PrintAxioms.lean)
+          echo "$OUT"
+          if echo "$OUT" | grep -qiE "sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler"; then
+            echo "Forbidden axiom detected!" >&2
+            exit 1
+          fi
