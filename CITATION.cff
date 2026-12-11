@@ -9,9 +9,7 @@ authors:
 repository-code: "https://github.com/BurakYasayan/schur6-certificates"
 date-released: "2026-12-11"
 version: "1.0.0"
-license:
-  - MIT
-  - CC-BY-4.0
+license: "MIT"
 keywords:
   - schur-numbers
   - ramsey-theory
