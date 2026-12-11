@@ -7,6 +7,15 @@ authors:
     given-names: "Burak"
     email: "yasayanburak@gmail.com"
 repository-code: "https://github.com/BurakYasayan/schur6-certificates"
+url: "https://zenodo.org/records/25084664"
+doi: "10.5281/zenodo.25084664"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25084664"
+    description: "Version v1.0.0 Zenodo archive"
+  - type: doi
+    value: "10.5281/zenodo.25084663"
+    description: "Concept DOI representing all versions of schur6-certificates"
 date-released: "2026-12-11"
 version: "1.0.0"
 license: "MIT"

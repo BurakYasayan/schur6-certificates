@@ -1,7 +1,7 @@
 # Certified Symmetry Obstructions, Non-Modular Refutations, and Almost-Schur Local Rigidity near $S(6)$
 
-[![Verify Proofs & Integrity](https://github.com/BurakYasayan/schur6-certificates/actions/workflows/verify.yml/badge.svg)](https://github.com/BurakYasayan/schur6-certificates/actions/workflows/verify.yml)
-**Author:** Burak Yaşayan (`yasayanburak@gmail.com`)  
+[![Verify Proofs & Integrity](https://github.com/BurakYasayan/schur6-certificates/actions/workflows/verify.yml/badge.svg)](https://github.com/BurakYasayan/schur6-certificates/actions/workflows/verify.yml) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25084664.svg)](https://doi.org/10.5281/zenodo.25084664)
+**Author:** Burak Yaşayan (`yasayanburak@gmail.com`) | **Concept DOI (all versions):** [`10.5281/zenodo.25084663`](https://doi.org/10.5281/zenodo.25084663)  
 **Scope & Attribution Notice:** Published world lower bounds remain $S(6) \ge 538$ and $PS(6) \ge 538$ (Adam McKenna, Nov 2026, `doi:10.5281/zenodo.23937655`; following Chen–Zhu–Long, Oct 2026, `arXiv:2610.31362`). **This repository does not claim $S(6) \ge 539$ or $S(6) = 538$.** Instead, it provides machine-checked **LRAT (`cake_lpr`)** refutations, **Lean 4 (`v4.35.0-rc3`)** formalizations, **zero-DNA de novo $c=0$ witnesses** up to $N=532$, and **finite Almost-Schur ($c=1$) rigidity laws** across $N \in \{539, 540, 541\}$.
 
 ---
@@ -90,7 +90,9 @@ If you build upon these formal proofs, LRAT certificates, or Almost-Schur datase
   title        = {Certified Symmetry Obstructions, Non-Modular Refutations, and Almost-Schur Local Rigidity near S(6)},
   year         = {2026},
   month        = {dec},
-  howpublished = {GitHub / Zenodo archive},
-  url          = {https://github.com/BurakYasayan/schur6-certificates}
+  publisher    = {Zenodo},
+  version      = {v1.0.0},
+  doi          = {10.5281/zenodo.25084664},
+  url          = {https://doi.org/10.5281/zenodo.25084664}
 }
 ```
