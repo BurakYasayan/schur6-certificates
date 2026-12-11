@@ -5,10 +5,12 @@
 \usepackage[margin=24mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs,array}
+\usepackage{microtype}
 \usepackage{tikz}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
 \usepackage[hidelinks]{hyperref}
+\emergencystretch=1.5em
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -39,13 +41,13 @@ For $k \ge 1$, the \emph{Schur number} $S(k)$ is the largest integer $N$ such th
 \textbf{Honest Scope Demarcation.} This work makes \emph{no claim} of proving $S(6)\ge 539$ or $S(6)=538$. Instead, our verified contributions isolate \emph{certified negative subspaces} at $N=539$, \emph{Lean~4 kernel proofs} of palindromic obstructions and de novo constructions, and \emph{finite Almost-Schur ($c=1$) rigidity laws} beyond the classical $k=2$ asymptotic theory ($n^2/22+O(n)$)~\cite{rz1998,schoen1999,datskovsky2003}.
 
 \section{Lean~4 Kernel Proofs (\texttt{lean\_cert/})}
-All Lean~4 proofs compile under \texttt{leanprover/lean4:v4.35.0-rc3} with zero Mathlib dependencies, zero \texttt{sorry}, and zero \texttt{native\_decide} (\texttt{PrintAxioms.lean} reports only \texttt{[propext, Quot.sound]} for \texttt{ps6\_ne\_539} and \texttt{[propext, Classical.choice, Quot.sound]} for decidable kernel witness checks).
+All Lean~4 proofs compile under \texttt{leanprover/\allowbreak lean4:\allowbreak v4.35.0-rc3} with zero Mathlib dependencies, zero \texttt{sorry}, and zero \texttt{native\_decide} (\texttt{PrintAxioms.lean} reports only \texttt{[propext, Quot.sound]} for \texttt{ps6\_\allowbreak ne\_\allowbreak 539} and \texttt{[propext, Classical.choice, Quot.sound]} for decidable kernel witness checks).
 
 \begin{theorem}[Modular Palindromic Parity Obstruction, {\texttt{PalindromeSchur6.lean}}]
 For any $k \ge 1$ and $M \ge 3$ with $3 \mid M$, no $k$-coloring $c:\mathbb{N}\to\mathrm{Fin}\,k$ satisfies both sum-freeness on $[1,M-1]$ and strict palindromicity $c(x)=c(M-x)$. In particular, with $M=540=3\cdot 180$, $c(180)=c(360)$ forces the monochromatic triple $180+180=360$, yielding $\mathrm{PS}(6)\neq 539$ (\texttt{ps6\_ne\_539}). Combined with the verified $M=539$ strict palindrome witness \texttt{ev0001}~\cite{czl2026} (\texttt{ps6\_ge\_538}), strict $M=540$ palindromes at $N=539$ are eliminated.
 \end{theorem}
 
-The module \texttt{DeNovoWitnesses.lean} further certifies our two strongest template-free, zero-DNA ($c=0$) $6$-colorings constructed via dynamic PAWS/tabu (\texttt{evolve\_4m\_denovo.cpp}): \texttt{denovo\_b1\_532} at $N=532$ and \texttt{denovo\_b3\_526} at $N=526$, selected from $43$ double-verified de novo $c=0$ witnesses covering $N\in[520..532]$.
+The module \texttt{DeNovoWitnesses.lean} further certifies our two strongest template-free, zero-DNA ($c=0$) $6$-colorings constructed via dynamic PAWS/tabu (\texttt{evolve\_\allowbreak 4m\_\allowbreak denovo.cpp}): \texttt{denovo\_\allowbreak b1\_\allowbreak 532} at $N=532$ and \texttt{denovo\_\allowbreak b3\_\allowbreak 526} at $N=526$, selected from $43$ double-verified de novo $c=0$ witnesses covering $N\in[520..532]$.
 
 \section{Twisted Multiplicative WLOG Refutations}
 Let $M > 539$ be coprime to $u \in (\mathbb{Z}/M\mathbb{Z})^\times$ and let $\pi \in S_6$. A \emph{twisted multiplicative coloring} on $[1,N]$ enforces $\chi(x)=\chi(-x \bmod M)$ (when $-1$ folding is active) and $\chi(ux \bmod M)=\pi(\chi(x))$.
@@ -54,7 +56,7 @@ Let $M > 539$ be coprime to $u \in (\mathbb{Z}/M\mathbb{Z})^\times$ and let $\pi
 Let $C_{S_6}(\pi) = \{g \in S_6 : g\pi = \pi g\}$ be the centralizer of $\pi$. Under full color symmetries, $\chi(1)$ may be restricted without loss of generality to one representative per $C_{S_6}(\pi)$-orbit on $\{0,\dots,5\}$, corresponding bijectively to one color per distinct cycle length of $\pi$. Exhaustive enumeration over all $6!=720$ permutations confirms this property for all $11$ conjugacy classes \texttt{S6\_CLASSES}.
 \end{proposition}
 
-Before proof generation, all six DIMACS encoders (\texttt{build\_general\_twisted\_cnf}, \texttt{build\_nonmod\_noamo\_cnf}, \texttt{build\_schur\_cnf}, \texttt{build\_f5\_domain\_cnf}, \texttt{write\_domain\_schur\_cnf}, and \texttt{write\_kflip\_cnf}) passed \texttt{ENCODER\_SOUNDNESS\_GATE}: at-least-one (ALO) coverage on all $539$ nodes, complete coverage of all $72{,}630$ triples $1 \le x \le y, x+y \le 539$ (including $269$ doubles $2x=z$), and positive $N=538$ witness roundtrips verified by both \texttt{verify.py} and C \texttt{verify.c}.
+Before proof generation, all six DIMACS encoders (\texttt{build\_\allowbreak general\_\allowbreak twisted\_\allowbreak cnf}, \texttt{build\_\allowbreak nonmod\_\allowbreak noamo\_\allowbreak cnf}, \texttt{build\_\allowbreak schur\_\allowbreak cnf}, \texttt{build\_\allowbreak f5\_\allowbreak domain\_\allowbreak cnf}, \texttt{write\_\allowbreak domain\_\allowbreak schur\_\allowbreak cnf}, and \texttt{write\_\allowbreak kflip\_\allowbreak cnf}) passed \texttt{ENCODER\_\allowbreak SOUNDNESS\_\allowbreak GATE}: at-least-one (ALO) coverage on all $539$ nodes, complete coverage of all $72{,}630$ triples $1 \le x \le y, x+y \le 539$ (including $269$ doubles $2x=z$), and positive $N=538$ witness roundtrips verified by both \texttt{verify.py} and C \texttt{verify.c}.
 
 Across $M \in [541..997]$, $84$ twisted WLOG spaces at $N=539$ were proven UNSAT. Of these, \textbf{58 complete theorems} were formally certified using \texttt{CaDiCaL 3.1.0 --lrat=true --no-binary} and HOL4/CakeML \texttt{cake\_lpr} (\texttt{s VERIFIED UNSAT}, \texttt{rc=0}):
 \begin{itemize}
@@ -64,26 +66,27 @@ Across $M \in [541..997]$, $84$ twisted WLOG spaces at $N=539$ were proven UNSAT
 The remaining $26$ twisted UNSAT theorems ($19$ Wave~B~b6, $2$ Wave~B~b7 PaInleSS, and $5$ Phase~4C CnC targets including $M=571, u=90$ and $M=601, u=32$) were established via PaInleSS/CnC without LRAT replay and are explicitly segregated as solver-level computational refutations.
 
 \section{Non-Modular CZL and Domain Collapse Certifiers}
-All $9$ high-complexity non-modular Frame-$g$ CZL instances (\textbf{Paket 3}, $Q \in [151..157], d \in \{38,39,40\}$; $8$ encoded via \texttt{--no-amo} plus Round~5 $Q=157$ via \texttt{sat\_frame}) proved UNSAT under \texttt{cake\_lpr} with $98{,}088{,}602$ conflicts. Additionally, \textbf{Paket 1} certified $242/242$ domain-restricted instances ($4{,}793{,}323$ conflicts): $60$ three-block (\texttt{K2\_3BLOCK}), $162$ single-block union (\texttt{L2\_1BLOCK\_UNION}), $10$ modulo-prime (\texttt{S2\_MODP}, $p\in\{7,13\}$), and $10$ two-parent bridge (\texttt{S1\_BRIDGE}) instances.
+All $9$ high-complexity non-modular Frame-$g$ CZL instances (\textbf{Paket 3}, $Q \in [151..157], d \in \{38,39,40\}$; $8$ encoded via \texttt{--no-amo} plus Round~5 $Q=157$ via \texttt{sat\_frame}) proved UNSAT under \texttt{cake\_lpr} with $98{,}088{,}602$ conflicts. Additionally, \textbf{Paket 1} certified $242/242$ domain-restricted instances ($4{,}793{,}323$ conflicts): $60$ three-block (\texttt{K2\_\allowbreak 3BLOCK}), $162$ single-block union (\texttt{L2\_\allowbreak 1BLOCK\_\allowbreak UNION}), $10$ modulo-prime (\texttt{S2\_\allowbreak MODP}, $p\in\{7,13\}$), and $10$ two-parent bridge (\texttt{S1\_\allowbreak BRIDGE}) instances.
 
-\begin{table}[h!]
+\begin{table}[htbp]
 \centering
-\caption{Certified \texttt{cake\_lpr} LRAT inventory across Pakets 1--5 (\texttt{certificates/lrat\_manifest.jsonl}).}
+\caption{Certified \texttt{cake\_lpr} LRAT inventory across Pakets 1--5 (\texttt{lrat\_\allowbreak manifest.jsonl}).}
 \label{tab:lrat}
+{\small\setlength{\tabcolsep}{4.5pt}%
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
-Package / Split & Planned Jobs & Auxiliary Sub-Jobs & Certified (\texttt{rc=0}) & Conflicts \\
+Package / Split & Planned & Auxiliary Sub-Jobs & Certified (\texttt{rc=0}) & Conflicts \\
 \midrule
 Paket 1 (\texttt{S1/S2/K2/L2}) & $242$ & $0$ & $242$ & $4{,}793{,}323$ \\
-Paket 2 (Twisted WLOG branches) & $70$ & $68$ ($4$ subtaut + $64$ leaves) & $138$ & $138{,}805{,}598$ \\
-Paket 3 (Non-mod / CZL Frame-$g$) & $9$ & $0$ & $9$ & $98{,}088{,}602$ \\
-Paket 4a (M541 CnC main tautologies) & $3$ & $0$ & $3$ & $3{,}944$ \\
-Paket 4b (1,485 CnC cubes + \texttt{march\_cu}) & $1{,}485$ & $170$ ($10$ subtaut + $160$ leaves) & $1{,}655$ & $293{,}258{,}519$ \\
-Paket 5 ($K$-flip star basins) & $5$ & $0$ & $5$ & $1{,}906{,}020$ \\
+Paket 2 (Twisted WLOG) & $70$ & $68$ ($4$ subtaut + $64$ leaves) & $138$ & $138{,}805{,}598$ \\
+Paket 3 (Non-mod / CZL) & $9$ & $0$ & $9$ & $98{,}088{,}602$ \\
+Paket 4a (M541 main taut.) & $3$ & $0$ & $3$ & $3{,}944$ \\
+Paket 4b (M541 CnC cubes) & $1{,}485$ & $170$ ($10$ subtaut + $160$ leaves) & $1{,}655$ & $293{,}258{,}519$ \\
+Paket 5 ($K$-flip basins) & $5$ & $0$ & $5$ & $1{,}906{,}020$ \\
 \midrule
 \textbf{Total} & \textbf{1,814} & \textbf{238} & \textbf{2,052} & \textbf{536,856,006} \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \section{Finite Almost-Schur ($c=1$) Local Rigidity}
@@ -95,7 +98,7 @@ Across $13{,}898$ saved local-search colorings in \texttt{data/almost\_schur\_ch
 \end{itemize}
 Using global Sinz-bounded $K$-flip SAT encoding (\texttt{write\_kflip\_cnf}), every one of $882$ tested $N=539, c=1$ basins ($799$ de novo plus $83$ legacy/4N) is UNSAT for exact Hamming radii $K_{\mathrm{unsat}} \in [24..65]$; \textbf{Paket 5} certifies $5$ representative star basins in \texttt{cake\_lpr} up to $K=44$ ($1{,}906{,}020$ conflicts).
 
-\begin{figure}[h!]
+\begin{figure}[htbp]
 \centering
 \begin{tikzpicture}
 \begin{axis}[
@@ -122,7 +125,7 @@ Using global Sinz-bounded $K$-flip SAT encoding (\texttt{write\_kflip\_cnf}), ev
 \end{figure}
 
 \section{Reproducibility and Artifact Availability}
-All \texttt{383} compressed proof artifacts ($51.92$~MB: \texttt{245} \texttt{.lrat.zst}, \texttt{137} \texttt{.cnf.zst}, and the \texttt{1,485}-cube index), Lean~4 proofs, witnesses, and Python/C verification suites are archived at \url{https://github.com/BurakYasayan/schur6-certificates}. Running \texttt{python3 scripts/verify\_all\_local.py} re-checks witness validity, \texttt{checkpoints} invariants, \texttt{SHA-256} digests, cube-tautology algebra, centralizer orbits, and CNF structure; running \texttt{bash scripts/reproduce\_lrat.sh} replays all \texttt{245} stored LRAT proofs (via deterministic Paket~1 CNF reconstruction and paired CNFs) and rebuilds \texttt{lean\_cert/}.
+All \texttt{383} compressed proof artifacts ($51.92$~MB: \texttt{245} \texttt{.lrat.zst}, \texttt{137} \texttt{.cnf.zst}, and the \texttt{1,485}-cube index), Lean~4 proofs, witnesses, and Python/C verification suites are archived at \url{https://github.com/BurakYasayan/schur6-certificates}. Running \texttt{python3 scripts/\allowbreak verify\_\allowbreak all\_\allowbreak local.py} re-checks witness validity, \texttt{checkpoints} invariants, \texttt{SHA-256} digests, cube-tautology algebra, centralizer orbits, and CNF structure; running \texttt{bash scripts/\allowbreak reproduce\_\allowbreak lrat.sh} replays all \texttt{245} stored LRAT proofs (via deterministic Paket~1 CNF reconstruction and paired CNFs) and rebuilds \texttt{lean\_cert/}.
 
 \begin{thebibliography}{9}
 \bibitem{schur1916} I.~Schur, \emph{\"Uber die Kongruenz $x^m + y^m \equiv z^m \pmod p$}, Jahresber.\ Dtsch.\ Math.-Ver.\ \textbf{25} (1916), 114--117.
